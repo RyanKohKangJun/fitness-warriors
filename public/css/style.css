@@ -1,0 +1,300 @@
+/*--------------
+//Name: Ryan Koh
+//Student ID: 2523369
+//Class: 1B/05
+  ---------------
+*/
+:root{
+  --fw-bg: #0b1020;
+  --fw-card: rgba(255,255,255,0.06);
+  --fw-card-border: rgba(255,255,255,0.10);
+  --fw-text: rgba(255,255,255,0.92);
+  --fw-muted: rgba(255,255,255,0.90);
+  --fw-accent: #22c55e; /* warrior green */
+  --fw-accent-2: #16a34a;
+}
+
+html, body { min-height: 100%; }
+
+body{
+  background: var(--fw-bg);
+  color: var(--fw-text);
+  position: relative;
+}
+
+/* Top-only glow to prevent “spill” at bottom */
+body::before{
+  content:"";
+  position: fixed;
+  left: 0; top: 0;
+  width: 100%;
+  height: 520px;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(1200px 600px at 10% 0%, rgba(34,197,94,0.20), transparent 50%),
+    radial-gradient(900px 500px at 90% 10%, rgba(59,130,246,0.18), transparent 55%);
+}
+.fw-nav{
+  background: rgba(10,16,32,0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.fw-logo{
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(34,197,94,0.18);
+  border: 1px solid rgba(34,197,94,0.35);
+  border-radius: 0.75rem;
+}
+
+.fw-title{
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.fw-hero{
+  background: linear-gradient(135deg, rgba(34,197,94,0.24), rgba(255,255,255,0.06));
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+.fw-card{
+  background: var(--fw-card);
+  border: 1px solid var(--fw-card-border);
+  border-radius: 1.25rem;
+}
+
+.fw-card .card-title { color: var(--fw-text); }
+.fw-card .text-muted { color: var(--fw-muted) !important; }
+
+.fw-accent{ color: var(--fw-accent); }
+
+.fw-pill{
+  font-size: 0.85rem;
+  color: var(--fw-muted);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+}
+
+.fw-card-glow{
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: 0 0 0 1px rgba(34,197,94,0.10), 0 20px 40px rgba(0,0,0,0.40);
+}
+
+.fw-badge{
+  font-weight: 700;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(34,197,94,0.35);
+  background: rgba(34,197,94,0.18);
+}
+
+.fw-stat-label{
+  font-size: 0.85rem;
+  color: var(--fw-muted);
+}
+
+.fw-stat-value{
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.fw-mini{
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 1rem;
+  padding: 0.6rem 0.75rem;
+  height: 100%;
+}
+
+.fw-mini-k{
+  font-size: 0.8rem;
+  color: var(--fw-muted);
+}
+
+.fw-mini-v{
+  font-weight: 700;
+}
+
+.table { color: var(--fw-text); }
+.table thead th{ color: rgba(255,255,255,0.85); border-color: rgba(255,255,255,0.12); }
+.table tbody td{ border-color: rgba(255,255,255,0.10); }
+
+.form-control, .form-select, textarea{
+  background: rgba(255,255,255,0.06) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  color: var(--fw-text) !important;
+  border-radius: 0.9rem !important;
+}
+
+.form-control::placeholder, textarea::placeholder{
+  color: rgba(255,255,255,0.45) !important;
+}
+
+.btn-success{
+  background: var(--fw-accent) !important;
+  border-color: rgba(34,197,94,0.60) !important;
+}
+
+.btn-outline-success{
+  border-color: rgba(34,197,94,0.60) !important;
+  color: rgba(255,255,255,0.90) !important;
+}
+.btn-outline-success:hover{
+  background: rgba(34,197,94,0.18) !important;
+}
+
+.alert{
+  border-radius: 1rem;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.06);
+  color: var(--fw-text);
+}
+
+
+/* =========================
+   Readability + Bootstrap overrides
+   ========================= */
+a, .nav-link { color: var(--fw-text); }
+a:hover, .nav-link:hover { color: white; }
+
+.form-control, .form-select, .input-group-text {
+  background-color: rgba(255,255,255,0.06) !important;
+  color: var(--fw-text) !important;
+  border-color: rgba(255,255,255,0.14) !important;
+}
+.form-control::placeholder { color: rgba(255,255,255,0.55) !important; }
+.form-control:focus, .form-select:focus {
+  background-color: rgba(255,255,255,0.08) !important;
+  color: var(--fw-text) !important;
+  border-color: rgba(34,197,94,0.65) !important;
+  box-shadow: 0 0 0 .2rem rgba(34,197,94,0.18) !important;
+}
+
+/* tables */
+.table { color: var(--fw-text) !important; }
+.table thead th { color: rgba(255,255,255,0.85) !important; border-color: rgba(255,255,255,0.12) !important; }
+.table td, .table th { border-color: rgba(255,255,255,0.10) !important; }
+.table-hover tbody tr:hover { background-color: rgba(255,255,255,0.05) !important; }
+.table-striped>tbody>tr:nth-of-type(odd)>* { color: var(--fw-text) !important; background-color: rgba(255,255,255,0.03) !important; }
+.text-muted { color: rgba(255,255,255,0.65) !important; }
+
+/* Layout so footer never covers content */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; }
+footer { flex-shrink: 0; }
+
+/* Scroll areas */
+.fw-scroll {
+  max-height: 52vh;
+  overflow: auto;
+  padding-right: .25rem;
+}
+.fw-toast {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+
+/* ===== Fixes Feb 2026 ===== */
+
+/* Make ALL "muted" text readable on dark background */
+.text-muted { color: rgba(255,255,255,0.90) !important; }
+.fw-stat-label { color: rgba(255,255,255,0.90) !important; }
+
+/* Ensure Bootstrap tables don't default to white backgrounds */
+.table { --bs-table-bg: transparent; background-color: transparent !important; }
+.table-striped>tbody>tr:nth-of-type(odd)>* { background-color: rgba(255,255,255,0.04) !important; }
+
+/* Ensure list groups and dropdown-ish components stay dark */
+.list-group-item{
+  background-color: rgba(255,255,255,0.04) !important;
+  color: rgba(255,255,255,0.92) !important;
+  border-color: rgba(255,255,255,0.10) !important;
+}
+
+/* Force common headings and labels to white */
+h1,h2,h3,h4,h5,h6,.form-label,.fw-section-title,.fw-pill,.fw-kicker{
+  color: rgba(255,255,255,0.95) !important;
+}
+
+/* Sticky footer (fixed) WITHOUT covering content */
+:root{ --fw-footer-h: 64px; }
+body{ padding-bottom: var(--fw-footer-h); }
+footer.fw-footer{
+  background: rgba(10,16,32,0.92);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  padding: 18px 0;
+  text-align: center;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.95) !important;
+}
+
+/* Navbar alignment */
+.fw-nav .navbar-nav, .fw-nav .navbar-nav .nav-link { align-items: center; }
+#fwAuthStatus{ display:inline-flex; align-items:center; height: 32px; }
+.fw-auth-wrap{ display:flex; align-items:center; gap: .5rem; }
+
+#fwAuthStatus.nav-link{ padding: .35rem .6rem; margin: 0; }
+.fw-nav .navbar-nav{ align-items: center !important; }
+
+.fw-main{ flex: 1 0 auto; }
+
+/* High-contrast tables on dark theme */
+.table, .table th, .table td{ color: rgba(255,255,255,0.92) !important; }
+.table{ --bs-table-bg: transparent !important; --bs-table-striped-bg: rgba(255,255,255,0.04) !important; }
+.table-hover > tbody > tr:hover > *{ --bs-table-accent-bg: rgba(255,255,255,0.06) !important; }
+
+/* Override Bootstrap muted text on dark theme */
+.text-muted{ color: rgba(255,255,255,0.92) !important; }
+
+/* Make “dark text” white everywhere on this dark theme */
+.text-muted, .fw-stat-label, .fw-mini-k, .form-label, label, small, .small, code {
+  color: rgba(255,255,255,0.92) !important;
+}
+
+.form-control, .form-select {
+  background: rgba(0,0,0,0.25) !important;
+  color: rgba(255,255,255,0.92) !important;
+  border-color: rgba(255,255,255,0.18) !important;
+}
+
+.form-control::placeholder {
+  color: rgba(255,255,255,0.70) !important;
+}
+
+.list-group-item {
+  background: rgba(255,255,255,0.06) !important;
+  border-color: rgba(255,255,255,0.10) !important;
+  color: rgba(255,255,255,0.92) !important;
+}
+.shop-card,
+.shop-card *,
+.shop-table,
+.shop-table td,
+.shop-table th,
+.shop-table span,
+.shop-table small {
+  color: #ffffff !important;
+}
+
+.card,
+.card-body {
+  color: #ffffff !important;
+}
+
+.profile-account,
+.profile-account *,
+.profile-stats,
+.profile-stats * {
+  color: #ffffff !important;
+}
